@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>LAF-DBSCAN repair study: can flagged points win back lost points</title>
+  <meta name="description" content="An independent study of LAF-DBSCAN on MS-50k: a reimplementation that matches the paper's scores, and an extension that re-runs the range queries of flagged points.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <h1>The saved results could not be loaded</h1>
+      <p>The page reads its figures from data.json, which is built from the validated results. That file did not arrive or could not be read. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <header class="hero">
+        <div class="hero-text">
+          <p class="kicker">An independent study of LAF, EDBT 2023</p>
+          <h1>How many lost points can LAF-DBSCAN's flagged points win back?</h1>
+          <section class="hero-block" aria-labelledby="hero-paper">
+            <h2 id="hero-paper">The paper, on the MS-50k test split of 10,740 points</h2>
+            <p>LAF-DBSCAN skips the range query of every point a learned estimator predicts to be sparse. At alpha 1.5 the paper reports ARI 0.7581 against exact DBSCAN (Table 5). Our reimplementation gives 0.75815.</p>
+          </section>
+          <section class="hero-block" aria-labelledby="hero-ours">
+            <h2 id="hero-ours">Our extension, on the evaluation pool of 7,277 points</h2>
+            <p>We re-ran the range queries of the points the paper's repair step flags. That recovered <strong>2 of 614</strong> lost points, a share of 0.0033, against a useful threshold of 0.20 sealed before the run.</p>
+            <p>The control: at the same 34 extra queries, lowering alpha to 1.488 recovered 15 of the 614.</p>
+          </section>
+          <p class="actions"><a class="button" href="#sheet">Compare the three runs</a></p>
+        </div>
+        <figure class="plate hero-plate">
+          <div id="hero-plate" class="plate-art"></div>
+          <figcaption>Schematic of one neighborhood, not drawn from the data. Five range queries that ran reach a skipped core point, so the repair flags it. Running its query puts the two points only it reaches back in their cluster.</figcaption>
+          <ul class="legend" aria-label="Plate legend">
+            <li><span class="glyph ring-solid" aria-hidden="true"></span>Range query ran</li>
+            <li><span class="glyph ring-dashed" aria-hidden="true"></span>Range query skipped</li>
+            <li><span class="glyph dot-accent" aria-hidden="true"></span>Flagged by the repair</li>
+            <li><span class="glyph dot-hollow" aria-hidden="true"></span>Lost point</li>
+          </ul>
+        </figure>
+      </header>
+
+      <section class="half" aria-labelledby="paper">
+        <h2 id="paper">The paper: skip the range queries a learned estimator calls sparse</h2>
+        <div class="prose">
+          <p>Wang and Wang set out to speed up DBSCAN on high-dimensional vectors under cosine distance. DBSCAN runs one range query per point to count its neighbors within eps; a point with at least tau neighbors is a core point. LAF puts a learned cardinality estimator in front of those queries.</p>
+          <ol class="plain-steps">
+            <li>The estimator predicts each point's neighbor count.</li>
+            <li>Points predicted to have fewer than alpha times tau neighbors skip their range query.</li>
+            <li>A repair step finds skipped points that at least tau executed queries reached, which makes them true core points, and merges the clusters around them. It does not run their queries.</li>
+          </ol>
+          <p>Setting: eps 0.55 cosine, tau 5 and alpha 1.5 (the budget-matched control below lowers alpha to 1.488). The estimator predictions released with the code are replayed as given; nothing was trained.</p>
+        </div>
+
+        <section class="walk" aria-labelledby="walk-title">
+          <h3 id="walk-title">Walkthrough on the full split of 10,740 points, alpha 1.5</h3>
+          <div class="walk-grid">
+            <figure class="plate walk-plate">
+              <div id="walk-plate" class="plate-art"></div>
+              <figcaption>Schematic, not data. The figures in each step are measured on the full split.</figcaption>
+            </figure>
+            <div>
+              <ol id="walk-steps" class="walk-steps">
+                <li data-step="0"><strong>Skip.</strong> The released predictions skip 7,956 of 10,740 range queries (74.1%).</li>
+                <li data-step="1"><strong>Lose.</strong> Among the skipped points are 610 of the 1,896 true core points, so points that only they reach can end up as noise.</li>
+                <li data-step="2"><strong>Flag.</strong> The repair step flags 29 of those 610 and merges the clusters around them.</li>
+                <li data-step="3"><strong>Re-query, our extension.</strong> We run the 29 flagged queries; the chain flags 5 more, for 34 extra queries, 0.43% of the 7,956 skipped.</li>
+              </ol>
+              <div class="walk-controls">
+                <button id="play" type="button">Play the four steps</button>
+                <button id="pause" type="button">Pause</button>
+                <button id="reset" type="button">Back to the first step</button>
+                <p class="playstate">Playback: <span id="playstate">ready</span></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="repro">
+          <h3 id="repro">Our reproduction on the full split of 10,740 points</h3>
+          <p class="prose">Our numpy reimplementation of the paper's three algorithms, scored against its tables. The authors' code has no license, so it was read but not run or copied.</p>
+          <div class="scroll-region" role="region" aria-label="Reproduction table, full split" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">Quantity, full split</th><th scope="col">Paper</th><th scope="col">Ours</th><th scope="col">Inside the stated tolerance</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Exact DBSCAN clusters (Table 2)</th><td>183</td><td>183</td><td>yes</td></tr>
+                <tr><th scope="row">Exact DBSCAN noise ratio (Table 2)</th><td>0.65</td><td>0.65503, which is 7,035 of 10,740 points</td><td>no, one point over the band of 0.645 to 0.655</td></tr>
+                <tr><th scope="row">LAF-DBSCAN ARI, alpha 1.5 (Table 5)</th><td>0.7581</td><td>0.75815</td><td>yes</td></tr>
+                <tr><th scope="row">LAF-DBSCAN AMI, alpha 1.5 (Table 5)</th><td>0.7043</td><td>0.70429</td><td>yes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Three of the four fall inside the tolerance written before the baseline ran. Label: actual local execution.</p>
+        </section>
+      </section>
+
+      <section class="half" aria-labelledby="ours">
+        <h2 id="ours">Our extension on the evaluation pool of 7,277 points</h2>
+        <div class="prose">
+          <p>A flagged point has at least tau executed core neighbors, so it is a true core point, and exact DBSCAN would put every point within eps of it into its cluster. LAF-DBSCAN never runs its query, so the points only it reaches stay noise. We ran those queries, treated each flagged point as core, and repeated while new queries flagged more points.</p>
+          <p>A lost point is one that exact DBSCAN puts in a cluster and LAF-DBSCAN leaves as noise. The pool is a census of 5,784 units and 7,277 points in 142 exact clusters, holding 614 lost points.</p>
+        </div>
+        <figure class="plate chart-plate" aria-labelledby="chart-title">
+          <h3 id="chart-title">Recovery share of the 614 lost points, evaluation pool</h3>
+          <div id="chart" class="chart"></div>
+          <figcaption>Sealed thresholds: a share under 0.05 is no useful effect, a share of at least 0.20 is useful. The extension's 0.0033 is no useful effect. Label: clean rerun.</figcaption>
+        </figure>
+        <ul class="facts stack-grid">
+          <li><strong>Cost.</strong> 34 extra range queries on the full split: 29 initially flagged points and 5 flagged in the chain.</li>
+          <li><strong>Mechanism.</strong> Both recovered points were labeled by one of the 29 initially flagged points. The 5 chain points recovered 0.</li>
+          <li><strong>Safety.</strong> 0 exact noise points in the pool joined a cluster.</li>
+          <li><strong>Not fragile.</strong> Removing any one of the 106 units that hold lost points keeps the category (share 0.0016 to 0.0034); jackknife SE over 20 groups 0.0023.</li>
+        </ul>
+        <section aria-labelledby="budget-title">
+          <h3 id="budget-title">Budget-matched control, alpha 1.488, evaluation pool</h3>
+          <p class="prose">Lowering alpha instead of targeting flagged points, until the run skips 7,922 queries, the same budget as the extension, recovers 15 of the 614 lost points, a share of 0.0244. Its pool ARI is 0.7015 and pool AMI 0.6841, both above the extension's 0.6943 and 0.6772. At this budget, lowering alpha did better on all three measures.</p>
+        </section>
+      </section>
+
+      <section class="half sheet" id="sheet" aria-labelledby="sheet-title">
+        <h2 id="sheet-title">Run sheet: pick a run, read its evidence, compare, export</h2>
+        <p class="prose">Three runs on the same split and the same released predictions. Recovery and scores are measured on the evaluation pool of 7,277 points; query counts on the full split of 10,740 points.</p>
+        <div class="sheet-grid">
+          <fieldset class="runs">
+            <legend>Run to inspect</legend>
+            <label class="run-option"><input type="radio" name="run" value="control" id="run-control"><span class="glyph ring-dashed" aria-hidden="true"></span><span>Control</span></label>
+            <label class="run-option"><input type="radio" name="run" value="extension" id="run-extension"><span class="glyph ring-dashed" aria-hidden="true"></span><span>Extension</span></label>
+            <label class="run-option"><input type="radio" name="run" value="budget" id="run-budget"><span class="glyph ring-dashed" aria-hidden="true"></span><span>Budget-matched control</span></label>
+          </fieldset>
+          <fieldset class="runs">
+            <legend>Compare with</legend>
+            <label class="run-option"><input type="radio" name="cmp" value="control" id="cmp-control"><span class="glyph ring-dashed" aria-hidden="true"></span><span>Control</span></label>
+            <label class="run-option"><input type="radio" name="cmp" value="extension" id="cmp-extension"><span class="glyph ring-dashed" aria-hidden="true"></span><span>Extension</span></label>
+            <label class="run-option"><input type="radio" name="cmp" value="budget" id="cmp-budget"><span class="glyph ring-dashed" aria-hidden="true"></span><span>Budget-matched control</span></label>
+            <p class="note" id="cmp-note">The run being inspected is greyed out here, so a run is never compared with itself.</p>
+          </fieldset>
+        </div>
+        <article class="plate evidence" aria-labelledby="evidence-title">
+          <h3 id="evidence-title">Control</h3>
+          <p id="evidence-what"></p>
+          <dl class="pair-list">
+            <dt>Evidence label</dt><dd id="evidence-label"></dd>
+            <dt>Result files</dt><dd id="evidence-files"></dd>
+          </dl>
+          <h4>Claims behind this run</h4>
+          <ul id="evidence-claims" class="claims"></ul>
+        </article>
+        <div class="scroll-region" role="region" aria-label="Run comparison table" tabindex="0">
+          <table id="compare">
+            <caption id="cmp-head">Control compared with extension</caption>
+            <thead><tr><th scope="col">Measure and setting</th><th scope="col" id="col-a">Control</th><th scope="col" id="col-b">Extension</th></tr></thead>
+            <tbody id="compare-body"></tbody>
+          </table>
+        </div>
+        <div class="export-row">
+          <button id="export" type="button">Export this comparison as JSON</button>
+          <p id="export-note" class="note">The file carries the data hash and claim ids; website/tools/check_export.py checks it against data.json.</p>
+        </div>
+      </section>
+
+      <section class="half more" aria-labelledby="more">
+        <h2 id="more">Methods, limits, evidence and sources</h2>
+        <details id="limits">
+          <summary>Methods and limits</summary>
+          <div class="prose">
+            <p>One dataset, one setting (eps 0.55, tau 5, alpha 1.5) and one set of released predictions. Cost is counted in range queries, not seconds. The other four datasets, other estimators and wall-clock time are not covered.</p>
+            <p>The census has no sampling error on this split. Read as a sample from a wider population of clusters, only effects of about 0.15 or more in the share would be resolvable, so the result makes no general claim.</p>
+            <p>Only 2 points are discordant between control and extension, under the floor of 10, so no sign test is reported. Exact DBSCAN is the reference, as in the paper; no external labels were used.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Extension on the full split of 10,740 points</summary>
+          <div class="prose">
+            <p>ARI against exact DBSCAN is 0.7581 for the control and 0.7601 for the extension; AMI is 0.7043 and 0.7060. On the pool, ARI is 0.6932 and 0.6943, a tie inside the sealed margin of plus or minus 0.02.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <div class="prose">
+            <p>A separately written validator, which imports none of the producer code, passed 40 of 40 checks and rejected 7 of 7 planted corruptions. A clean rerun from a fresh copy of the sealed files matched on 354 fields plus the labels and progress events, with 0 differences.</p>
+            <p>Not yet run: a fresh reproduction in a rebuilt environment, and the two other ideas from the study plan.</p>
+            <p>Data file hash: <code id="data-hash"></code></p>
+          </div>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <div class="prose">
+            <p>Paper: Yifan Wang and Daisy Zhe Wang, Learned Accelerator Framework for Angular-Distance-Based High-Dimensional DBSCAN, EDBT 2023, <a href="https://arxiv.org/abs/2302.03136">arXiv 2302.03136</a>.</p>
+            <p>Code and data: <a href="https://github.com/wyfunique/LAF-DBSCAN">github.com/wyfunique/LAF-DBSCAN</a> at commit 7dd4f0dc7efb9ce2b24a7b1479a76ac180809e5a. The repository has no license file, so its code and the MS-50k vectors are not redistributed here; our code is a separate reimplementation.</p>
+            <p>Design review followed Unslop by Damir Sokolovsky, CC BY 4.0.</p>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Learned Accelerator Framework for Angular-Distance-Based High-Dimensional DBSCAN; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

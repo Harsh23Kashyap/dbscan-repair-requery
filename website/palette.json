@@ -1,0 +1,30 @@
+{
+ "pairs": [
+  {"name": "light: ink text on paper", "fg": "#1b2330", "bg": "#f4f6f8", "kind": "text"},
+  {"name": "light: ink text on plate", "fg": "#1b2330", "bg": "#ffffff", "kind": "text"},
+  {"name": "light: secondary text on paper", "fg": "#3f4a5c", "bg": "#f4f6f8", "kind": "text"},
+  {"name": "light: muted text on paper", "fg": "#556073", "bg": "#f4f6f8", "kind": "text"},
+  {"name": "light: muted text on plate", "fg": "#556073", "bg": "#ffffff", "kind": "text"},
+  {"name": "light: ochre accent text on paper", "fg": "#7e5650", "bg": "#f4f6f8", "kind": "text"},
+  {"name": "light: ochre accent text on plate", "fg": "#7e5650", "bg": "#ffffff", "kind": "text"},
+  {"name": "light: plate text on selected run", "fg": "#ffffff", "bg": "#7e5650", "kind": "text"},
+  {"name": "light: control border on plate", "fg": "#6b7486", "bg": "#ffffff", "kind": "ui"},
+  {"name": "light: control border on paper", "fg": "#6b7486", "bg": "#f4f6f8", "kind": "ui"},
+  {"name": "light: neutral chart bar on plate", "fg": "#4f5a6d", "bg": "#ffffff", "kind": "ui"},
+  {"name": "light: threshold rule on plate", "fg": "#3f4a5c", "bg": "#ffffff", "kind": "ui"},
+  {"name": "light: ring line on plate", "fg": "#4f5a6d", "bg": "#ffffff", "kind": "ui"},
+  {"name": "light: focus ring on paper", "fg": "#1b2330", "bg": "#f4f6f8", "kind": "ui"},
+  {"name": "dark: ink text on night paper", "fg": "#e6eaf0", "bg": "#131a24", "kind": "text"},
+  {"name": "dark: ink text on night plate", "fg": "#e6eaf0", "bg": "#1a2330", "kind": "text"},
+  {"name": "dark: secondary text on night paper", "fg": "#c1c9d6", "bg": "#131a24", "kind": "text"},
+  {"name": "dark: muted text on night paper", "fg": "#9da8b8", "bg": "#131a24", "kind": "text"},
+  {"name": "dark: muted text on night plate", "fg": "#9da8b8", "bg": "#1a2330", "kind": "text"},
+  {"name": "dark: ochre accent text on night paper", "fg": "#dcaea4", "bg": "#131a24", "kind": "text"},
+  {"name": "dark: ochre accent text on night plate", "fg": "#dcaea4", "bg": "#1a2330", "kind": "text"},
+  {"name": "dark: night text on selected run", "fg": "#131a24", "bg": "#dcaea4", "kind": "text"},
+  {"name": "dark: control border on night plate", "fg": "#7d889a", "bg": "#1a2330", "kind": "ui"},
+  {"name": "dark: neutral chart bar on night plate", "fg": "#9da8b8", "bg": "#1a2330", "kind": "ui"},
+  {"name": "dark: threshold rule on night plate", "fg": "#c1c9d6", "bg": "#1a2330", "kind": "ui"},
+  {"name": "dark: focus ring on night paper", "fg": "#e6eaf0", "bg": "#131a24", "kind": "ui"}
+ ]
+}

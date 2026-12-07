@@ -1,0 +1,310 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Re-running the range queries of the points that LAF-DBSCAN's repair step flags recovered 2 of 614 lost points in the evaluation pool of the released MS-50k test split, a recovery share of 0.0033.",
+   "label": "clean rerun",
+   "display_values": [
+    "2",
+    "614",
+    "0.0033"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "A lost point is one that exact DBSCAN puts in a cluster and LAF-DBSCAN leaves as noise; the pool is a census of 5,784 units and 7,277 points in 142 exact clusters.",
+   "label": "separately implemented local validation",
+   "display_values": [
+    "5,784",
+    "7,277",
+    "142"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The sealed thresholds count a share of at least 0.20 as useful and a share under 0.05 as no useful effect, so the result is no useful effect.",
+   "label": "clean rerun",
+   "display_values": [
+    "0.20",
+    "0.05"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The extension spent 34 extra range queries, 0.43% of the 7,956 queries the control skips.",
+   "label": "clean rerun",
+   "display_values": [
+    "34",
+    "0.43%",
+    "7,956"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Both recovered points were labeled by one of the 29 initially flagged points; the 5 points flagged during the chain recovered 0 points.",
+   "label": "clean rerun",
+   "display_values": [
+    "29",
+    "5",
+    "0"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "0 exact noise points in the pool joined a cluster.",
+   "label": "clean rerun",
+   "display_values": [
+    "0"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Removing any one of the 106 units that hold lost points leaves the category unchanged (share 0.0016 to 0.0034), and the delete-a-group jackknife SE over 20 groups is 0.0023.",
+   "label": "clean rerun",
+   "display_values": [
+    "106",
+    "0.0016",
+    "0.0034",
+    "20",
+    "0.0023"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Pool ARI against exact DBSCAN is 0.6932 for the control and 0.6943 for the extension, a tie inside the sealed margin of plus or minus 0.02; pool AMI is 0.6759 and 0.6772.",
+   "label": "clean rerun",
+   "display_values": [
+    "0.6932",
+    "0.6943",
+    "0.02",
+    "0.6759",
+    "0.6772"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "On the full split of 10,740 points, ARI is 0.7581 for the control and 0.7601 for the extension, and AMI is 0.7043 and 0.7060.",
+   "label": "clean rerun",
+   "display_values": [
+    "10,740",
+    "0.7581",
+    "0.7601",
+    "0.7043",
+    "0.7060"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A budget-matched control at alpha 1.488 skips 7,922 queries and recovers 15 of the same 614 lost points, a share of 0.0244, with pool ARI 0.7015 and pool AMI 0.6841.",
+   "label": "clean rerun",
+   "display_values": [
+    "1.488",
+    "7,922",
+    "15",
+    "614",
+    "0.0244",
+    "0.7015",
+    "0.6841"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Our reimplementation gives 183 exact DBSCAN clusters (Table 2: 183) and LAF-DBSCAN ARI 0.75815 and AMI 0.70429 at alpha 1.5 (Table 5: 0.7581 and 0.7043).",
+   "label": "actual local execution",
+   "display_values": [
+    "183",
+    "Table 2",
+    "0.75815",
+    "0.70429",
+    "1.5",
+    "Table 5",
+    "0.7581",
+    "0.7043"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "The exact DBSCAN noise ratio is 0.65503 (7,035 of 10,740 points) against 0.65 in Table 2, one point outside the band of 0.645 to 0.655 written before the run.",
+   "label": "actual local execution",
+   "display_values": [
+    "0.65503",
+    "7,035",
+    "10,740",
+    "0.65",
+    "Table 2",
+    "0.645",
+    "0.655"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "At alpha 1.5 on the full split, LAF-DBSCAN skips 7,956 of 10,740 range queries (74.1%) and 610 of 1,896 true core points, and the repair step flags 29 of those 610.",
+   "label": "actual local execution",
+   "display_values": [
+    "1.5",
+    "7,956",
+    "10,740",
+    "74.1%",
+    "610",
+    "1,896",
+    "29"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "A separately written validator passed 40 of 40 checks and rejected 7 of 7 planted corruptions.",
+   "label": "separately implemented local validation",
+   "display_values": [
+    "40",
+    "7"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "A clean rerun from a fresh copy of the sealed files matched on 354 fields plus the labels and progress events, with 0 differences.",
+   "label": "clean rerun",
+   "display_values": [
+    "354",
+    "0"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "Setting: eps 0.55 cosine, tau 5 and alpha 1.5, replaying the estimator predictions released with the code; nothing was trained.",
+   "label": "released-output replay",
+   "display_values": [
+    "0.55",
+    "5",
+    "1.5"
+   ]
+  },
+  {
+   "id": "C17",
+   "text": "The census has no sampling error on this split; read as a sample from a wider population of clusters, only effects of about 0.15 or more in the share would be resolvable, so the result makes no general claim.",
+   "label": "locally frozen",
+   "display_values": [
+    "0.15"
+   ]
+  },
+  {
+   "id": "C18",
+   "text": "Only 2 points are discordant between control and extension, under the floor of 10, so no sign test is reported.",
+   "label": "clean rerun",
+   "display_values": [
+    "2",
+    "10"
+   ]
+  },
+  {
+   "id": "C19",
+   "text": "Paper: LAF by Yifan Wang and Daisy Zhe Wang, EDBT 2023, arXiv 2302.03136v1; code and data from github.com/wyfunique/LAF-DBSCAN at commit 7dd4f0dc7efb9ce2b24a7b1479a76ac180809e5a.",
+   "label": "released-output replay",
+   "display_values": [
+    "2023",
+    "2302.03136"
+   ]
+  }
+ ],
+ "pool": {
+  "points": 7277,
+  "lost_points": 614,
+  "useful_share": 0.2,
+  "no_effect_share": 0.05
+ },
+ "runs": [
+  {
+   "id": "control",
+   "name": "Control",
+   "what": "LAF-DBSCAN at alpha 1.5 with the paper's repair step",
+   "alpha": "1.5",
+   "recovered": 0,
+   "recovery_share": 0.0,
+   "pool_ari": 0.6931955403337877,
+   "pool_ami": 0.6758816071773325,
+   "skipped_queries": 7956,
+   "extra_queries": 0,
+   "claim_ids": [
+    "C8",
+    "C4",
+    "C16"
+   ],
+   "evidence": [
+    "results/extension/extension.json#/secondary/pool_control",
+    "results/extension/extension.json#/costs/skipped_queries_control"
+   ],
+   "display": {
+    "recovered": "0",
+    "recovery_share": "0",
+    "pool_ari": "0.6932",
+    "pool_ami": "0.6759",
+    "skipped_queries": "7,956",
+    "extra_queries": "0"
+   }
+  },
+  {
+   "id": "extension",
+   "name": "Extension",
+   "what": "the control, then the range query of every point the repair flags, repeated through chains",
+   "alpha": "1.5",
+   "recovered": 2,
+   "recovery_share": 0.003257328990228013,
+   "pool_ari": 0.6943203580949469,
+   "pool_ami": 0.6772160750166074,
+   "skipped_queries": 7922,
+   "extra_queries": 34,
+   "claim_ids": [
+    "C1",
+    "C3",
+    "C4",
+    "C5",
+    "C8"
+   ],
+   "evidence": [
+    "results/extension/extension.json#/primary",
+    "results/extension/extension.json#/costs/extra_queries",
+    "results/extension/extension.json#/secondary/pool_extension"
+   ],
+   "display": {
+    "recovered": "2",
+    "recovery_share": "0.0033",
+    "pool_ari": "0.6943",
+    "pool_ami": "0.6772",
+    "skipped_queries": "7,922",
+    "extra_queries": "34"
+   }
+  },
+  {
+   "id": "budget",
+   "name": "Budget-matched control",
+   "what": "LAF-DBSCAN with alpha lowered until it runs the same extra queries",
+   "alpha": "1.488",
+   "recovered": 15,
+   "recovery_share": 0.024429967426710098,
+   "pool_ari": 0.7015400757775533,
+   "pool_ami": 0.6841007931371618,
+   "skipped_queries": 7922,
+   "extra_queries": 34,
+   "claim_ids": [
+    "C10",
+    "C4"
+   ],
+   "evidence": [
+    "results/extension/extension.json#/secondary/budget_matched_control"
+   ],
+   "display": {
+    "recovered": "15",
+    "recovery_share": "0.0244",
+    "pool_ari": "0.7015",
+    "pool_ami": "0.6841",
+    "skipped_queries": "7,922",
+    "extra_queries": "34"
+   }
+  }
+ ],
+ "source_sha256": {
+  "results/extension/extension.json": "8ec0b1978a227884fe9cb231f165cb0268994843c3099d25396a0e015accab01"
+ },
+ "data_sha256": "bd8e1b54da17f0e84bf4fedb3a92412507d0103c19b9fdbdc22ed902124847e9"
+}

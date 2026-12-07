@@ -1,0 +1,328 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/extension.json": "8ec0b1978a227884fe9cb231f165cb0268994843c3099d25396a0e015accab01",
+  "results/extension/labels.npy": "172b6bec247d80610abac9dd7fa603e322b5f08db9f032444530f78165369a76",
+  "results/extension/progress.jsonl": "082eeed833498a926025385e0f5556b4d4940f5d0a40bf6eb6e73380edf51bc6",
+  "private/laf-code/ds/MS_50k.test.npy": "f8d31ed9af64925abcf977011237bbd2c152240dee0bf7790bc128fa9f6edf0c",
+  "private/laf-code/prediction/MS_50k_eps_0.55_tau_5.output": "f69307837c1b08f081a9ae89ac74b4ecbd739dbccf3702f2ba7a6a8dee3aaae8",
+  "PROTOCOL.md": "4061645401bc59b7f0c9d2dbebad77e55555aa089084e84cb6781bf92f47dba4"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "labels shape is 3 x 10740 int",
+   "ok": true,
+   "detail": "(3, 10740)"
+  },
+  {
+   "name": "input hash: test split matches PROTOCOL.md prefix and suffix",
+   "ok": true,
+   "detail": "f8d31ed9af64925abcf977011237bbd2c152240dee0bf7790bc128fa9f6edf0c"
+  },
+  {
+   "name": "input hash: predictions match PROTOCOL.md prefix and suffix",
+   "ok": true,
+   "detail": "f69307837c1b08f081a9ae89ac74b4ecbd739dbccf3702f2ba7a6a8dee3aaae8"
+  },
+  {
+   "name": "prediction file: second column all zero, first column used",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "similarity matrix finite and rows unit length within 1e-6",
+   "ok": true,
+   "detail": "max norm deviation 9.67e-08"
+  },
+  {
+   "name": "no neighbor pair within 1e-6 of eps (no boundary ambiguity)",
+   "ok": true,
+   "detail": "0 pairs"
+  },
+  {
+   "name": "exact row: noise set equals recomputed DBSCAN noise",
+   "ok": true,
+   "detail": "7035 stored, 7035 recomputed"
+  },
+  {
+   "name": "exact row: core partition equals recomputed core components (one to one)",
+   "ok": true,
+   "detail": "183 label pairs, 183 components"
+  },
+  {
+   "name": "exact row: every border point carries the label of a core neighbor",
+   "ok": true,
+   "detail": "0 violations"
+  },
+  {
+   "name": "exact row: 183 clusters and 7,035 of 10,740 noise (Table 2: 183, 0.65)",
+   "ok": true,
+   "detail": "183 clusters"
+  },
+  {
+   "name": "split: 7,218 units, development 1,434 units and 3,463 points",
+   "ok": true,
+   "detail": "7218 units, 1434 dev units, 3463 dev points"
+  },
+  {
+   "name": "split: pool 5,784 units, 7,277 points, 142 exact clusters",
+   "ok": true,
+   "detail": "5784 units, 7277 points, 142 clusters"
+  },
+  {
+   "name": "reported pool_points equals recomputed pool size",
+   "ok": true,
+   "detail": "7277"
+  },
+  {
+   "name": "control row noise status equals rebuilt LAF control (alpha 1.5)",
+   "ok": true,
+   "detail": "7876 stored noise, 7876 rebuilt"
+  },
+  {
+   "name": "extension row noise status equals rebuilt flag chain",
+   "ok": true,
+   "detail": "7869 stored noise, 7869 rebuilt"
+  },
+  {
+   "name": "identity: the extension never removes a point from a cluster",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "identity: each control cluster lies inside one extension cluster (union only)",
+   "ok": true,
+   "detail": "0 control clusters split"
+  },
+  {
+   "name": "primary: lost points",
+   "ok": true,
+   "detail": "reported 614, recomputed 614"
+  },
+  {
+   "name": "primary: recovered points",
+   "ok": true,
+   "detail": "reported 2, recomputed 2"
+  },
+  {
+   "name": "primary: recovery share",
+   "ok": true,
+   "detail": "reported 0.003257328990228013, recomputed 0.003257328990228013"
+  },
+  {
+   "name": "primary: category from the PROTOCOL.md thresholds",
+   "ok": true,
+   "detail": "recomputed no useful effect"
+  },
+  {
+   "name": "secondary: exact noise points joined",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "costs: skipped queries (predicted count under 7.5)",
+   "ok": true,
+   "detail": "reported 7956, recomputed 7956"
+  },
+  {
+   "name": "costs: initially flagged",
+   "ok": true,
+   "detail": "recomputed 29"
+  },
+  {
+   "name": "costs: flagged in the chain",
+   "ok": true,
+   "detail": "recomputed 5"
+  },
+  {
+   "name": "costs: extra queries equal initially flagged plus chain",
+   "ok": true,
+   "detail": "recomputed 34"
+  },
+  {
+   "name": "costs: extra over skipped",
+   "ok": true,
+   "detail": "recomputed 0.004273504273504274"
+  },
+  {
+   "name": "progress log: confirmed, true and skipped true cores",
+   "ok": true,
+   "detail": "confirmed 1286, true 1896"
+  },
+  {
+   "name": "mechanism: recovered by initially flagged and by chain",
+   "ok": true,
+   "detail": "recomputed 2 and 0"
+  },
+  {
+   "name": "metric: pool_control ARI and AMI within 1e-9",
+   "ok": true,
+   "detail": "ARI 0.6931955403337877, AMI 0.6758816071773325"
+  },
+  {
+   "name": "metric: pool_extension ARI and AMI within 1e-9",
+   "ok": true,
+   "detail": "ARI 0.6943203580949469, AMI 0.6772160750166074"
+  },
+  {
+   "name": "metric: full_split_control ARI and AMI within 1e-9",
+   "ok": true,
+   "detail": "ARI 0.7581457589176763, AMI 0.7042893060697418"
+  },
+  {
+   "name": "metric: full_split_extension ARI and AMI within 1e-9",
+   "ok": true,
+   "detail": "ARI 0.7601298623249051, AMI 0.7060397306737841"
+  },
+  {
+   "name": "secondary: discordant points and floor of 10",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "secondary: descriptive one-sided sign test value",
+   "ok": true,
+   "detail": "0.25 (not reportable under the floor)"
+  },
+  {
+   "name": "secondary: delete-a-group jackknife SE (20 groups)",
+   "ok": true,
+   "detail": "20 groups, SE 0.0022888157433771294"
+  },
+  {
+   "name": "secondary: leave-one-unit-out shares and categories",
+   "ok": true,
+   "detail": "106 units hold lost points, 106 reported"
+  },
+  {
+   "name": "primary: fragile flag",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "budget-matched: alpha minimizes the skipped-query gap on the 1.000 to 1.500 grid",
+   "ok": true,
+   "detail": "target 7922, minimizers [1.488]"
+  },
+  {
+   "name": "budget-matched: recovered lost points from rebuilt noise status",
+   "ok": true,
+   "detail": "recomputed 15 of 614"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: extension labels permuted",
+   "rejected": true,
+   "failed_checks": [
+    "extension row noise status equals rebuilt flag chain",
+    "identity: the extension never removes a point from a cluster",
+    "identity: each control cluster lies inside one extension cluster (union only)",
+    "primary: recovered points",
+    "primary: recovery share",
+    "primary: category from the PROTOCOL.md thresholds",
+    "secondary: exact noise points joined",
+    "mechanism: recovered by initially flagged and by chain",
+    "metric: pool_extension ARI and AMI within 1e-9",
+    "metric: full_split_extension ARI and AMI within 1e-9",
+    "secondary: discordant points and floor of 10",
+    "secondary: descriptive one-sided sign test value",
+    "secondary: delete-a-group jackknife SE (20 groups)",
+    "secondary: leave-one-unit-out shares and categories"
+   ]
+  },
+  {
+   "name": "score change: recovery share raised by 0.001",
+   "rejected": true,
+   "failed_checks": [
+    "primary: recovery share"
+   ]
+  },
+  {
+   "name": "score change: pool extension ARI raised by 1e-6",
+   "rejected": true,
+   "failed_checks": [
+    "metric: pool_extension ARI and AMI within 1e-9"
+   ]
+  },
+  {
+   "name": "membership change: one point moved between exact clusters",
+   "rejected": true,
+   "failed_checks": [
+    "exact row: core partition equals recomputed core components (one to one)",
+    "exact row: every border point carries the label of a core neighbor",
+    "split: 7,218 units, development 1,434 units and 3,463 points",
+    "split: pool 5,784 units, 7,277 points, 142 exact clusters",
+    "reported pool_points equals recomputed pool size",
+    "metric: pool_control ARI and AMI within 1e-9",
+    "metric: pool_extension ARI and AMI within 1e-9",
+    "metric: full_split_control ARI and AMI within 1e-9",
+    "metric: full_split_extension ARI and AMI within 1e-9",
+    "secondary: delete-a-group jackknife SE (20 groups)",
+    "secondary: leave-one-unit-out shares and categories"
+   ]
+  },
+  {
+   "name": "membership change: unit key replaced in the leave-one-unit-out list",
+   "rejected": true,
+   "failed_checks": [
+    "secondary: leave-one-unit-out shares and categories"
+   ]
+  },
+  {
+   "name": "label flip: one recovered point set to noise in the extension",
+   "rejected": true,
+   "failed_checks": [
+    "extension row noise status equals rebuilt flag chain",
+    "primary: recovered points",
+    "primary: recovery share",
+    "mechanism: recovered by initially flagged and by chain",
+    "metric: pool_extension ARI and AMI within 1e-9",
+    "metric: full_split_extension ARI and AMI within 1e-9",
+    "secondary: discordant points and floor of 10",
+    "secondary: descriptive one-sided sign test value",
+    "secondary: delete-a-group jackknife SE (20 groups)",
+    "secondary: leave-one-unit-out shares and categories"
+   ]
+  },
+  {
+   "name": "label flip: one lost point marked clustered in the control",
+   "rejected": true,
+   "failed_checks": [
+    "control row noise status equals rebuilt LAF control (alpha 1.5)",
+    "identity: the extension never removes a point from a cluster",
+    "primary: lost points",
+    "primary: recovery share",
+    "metric: pool_control ARI and AMI within 1e-9",
+    "metric: full_split_control ARI and AMI within 1e-9",
+    "secondary: discordant points and floor of 10",
+    "secondary: descriptive one-sided sign test value",
+    "secondary: delete-a-group jackknife SE (20 groups)",
+    "secondary: leave-one-unit-out shares and categories",
+    "budget-matched: recovered lost points from rebuilt noise status"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.003257328990228013,
+  "lost_points": 614,
+  "recovered": 2,
+  "category": "no useful effect",
+  "pool_points": 7277,
+  "extra_queries": 34,
+  "skipped_queries_control": 7956,
+  "exact_noise_points_joined": 0,
+  "discordant_points": 2,
+  "jackknife_se": 0.0022888157433771294,
+  "budget_matched_alpha_minimizers": [
+   1.488
+  ],
+  "budget_matched_recovered": 15
+ },
+ "not_recomputed": [
+  "budget-matched pool ARI and AMI: its labels are not in the raw outputs",
+  "cluster identities inside the control and extension rows beyond noise status and the union identity: the LAF merge order was not rebuilt"
+ ],
+ "label": "separately implemented local validation"
+}

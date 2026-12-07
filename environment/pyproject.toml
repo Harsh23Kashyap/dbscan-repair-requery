@@ -1,0 +1,14 @@
+[project]
+name = "laf-repro"
+version = "0.1.0"
+description = "Reimplementation of LAF-DBSCAN replay on the MS-50k test split"
+requires-python = "==3.12.*"
+dependencies = [
+    "numpy==2.2.6",
+    "scipy==1.16.3",
+    "scikit-learn==1.7.2",
+    "pytest==9.0.2",
+]
+
+[tool.uv]
+package = false

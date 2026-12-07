@@ -1,0 +1,588 @@
+{
+ "primary": {
+  "pool_points": 7277,
+  "lost_points": 614,
+  "recovered": 2,
+  "recovery_share": 0.003257328990228013,
+  "category": "no useful effect",
+  "fragile": false
+ },
+ "mechanism_check": {
+  "recovered_by_initially_flagged": 2,
+  "recovered_by_chain": 0
+ },
+ "costs": {
+  "skipped_queries_control": 7956,
+  "extra_queries": 34,
+  "extra_over_skipped": 0.004273504273504274,
+  "initially_flagged": 29,
+  "flagged_in_chain": 5
+ },
+ "secondary": {
+  "pool_control": {
+   "ari": 0.6931955403337877,
+   "ami": 0.6758816071773325
+  },
+  "pool_extension": {
+   "ari": 0.6943203580949469,
+   "ami": 0.6772160750166074
+  },
+  "full_split_control": {
+   "ari": 0.7581457589176763,
+   "ami": 0.7042893060697418
+  },
+  "full_split_extension": {
+   "ari": 0.7601298623249051,
+   "ami": 0.7060397306737841
+  },
+  "discordant_points": 2,
+  "discordant_floor_met": false,
+  "sign_test_one_sided_p": 0.25,
+  "exact_noise_points_joined": 0,
+  "recovery_share_jackknife_se": 0.0022888157433771294,
+  "leave_one_unit_out": [
+   {
+    "unit_key": 17,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 22,
+    "share_without_unit": 0.0032679738562091504,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 26,
+    "share_without_unit": 0.003316749585406302,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 30,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 33,
+    "share_without_unit": 0.003372681281618887,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 37,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 47,
+    "share_without_unit": 0.003278688524590164,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 52,
+    "share_without_unit": 0.0016501650165016502,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 69,
+    "share_without_unit": 0.003278688524590164,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 75,
+    "share_without_unit": 0.0032679738562091504,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 78,
+    "share_without_unit": 0.0033003300330033004,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 121,
+    "share_without_unit": 0.003278688524590164,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 129,
+    "share_without_unit": 0.0033112582781456954,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 137,
+    "share_without_unit": 0.003305785123966942,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 146,
+    "share_without_unit": 0.0032626427406199023,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 167,
+    "share_without_unit": 0.0033783783783783786,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 177,
+    "share_without_unit": 0.0032948929159802307,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 180,
+    "share_without_unit": 0.003289473684210526,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 188,
+    "share_without_unit": 0.0032733224222585926,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 204,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 244,
+    "share_without_unit": 0.003305785123966942,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 255,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 297,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 347,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 363,
+    "share_without_unit": 0.003289473684210526,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 379,
+    "share_without_unit": 0.0033003300330033004,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 397,
+    "share_without_unit": 0.0032679738562091504,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 415,
+    "share_without_unit": 0.0033003300330033004,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 437,
+    "share_without_unit": 0.003289473684210526,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 443,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 491,
+    "share_without_unit": 0.0032733224222585926,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 493,
+    "share_without_unit": 0.0032948929159802307,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 496,
+    "share_without_unit": 0.003289473684210526,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 515,
+    "share_without_unit": 0.0032948929159802307,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 558,
+    "share_without_unit": 0.0032948929159802307,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 598,
+    "share_without_unit": 0.0032679738562091504,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 611,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 636,
+    "share_without_unit": 0.00333889816360601,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 652,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 659,
+    "share_without_unit": 0.003289473684210526,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 719,
+    "share_without_unit": 0.003305785123966942,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 723,
+    "share_without_unit": 0.003289473684210526,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 731,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 739,
+    "share_without_unit": 0.003289473684210526,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 741,
+    "share_without_unit": 0.003278688524590164,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 809,
+    "share_without_unit": 0.0033003300330033004,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 834,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 857,
+    "share_without_unit": 0.0033112582781456954,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 903,
+    "share_without_unit": 0.003278688524590164,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 909,
+    "share_without_unit": 0.003289473684210526,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 923,
+    "share_without_unit": 0.0032948929159802307,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 931,
+    "share_without_unit": 0.0032948929159802307,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 971,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 985,
+    "share_without_unit": 0.0032948929159802307,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 987,
+    "share_without_unit": 0.003289473684210526,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1005,
+    "share_without_unit": 0.0032948929159802307,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1027,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1153,
+    "share_without_unit": 0.001639344262295082,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1167,
+    "share_without_unit": 0.0032948929159802307,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1195,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1243,
+    "share_without_unit": 0.0033222591362126247,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1253,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1268,
+    "share_without_unit": 0.003278688524590164,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1286,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1312,
+    "share_without_unit": 0.003278688524590164,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1378,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1380,
+    "share_without_unit": 0.003289473684210526,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1396,
+    "share_without_unit": 0.0032626427406199023,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1457,
+    "share_without_unit": 0.0032679738562091504,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1483,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1552,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1606,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1699,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1722,
+    "share_without_unit": 0.0033112582781456954,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1785,
+    "share_without_unit": 0.003289473684210526,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1914,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1933,
+    "share_without_unit": 0.003289473684210526,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1943,
+    "share_without_unit": 0.003289473684210526,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 1991,
+    "share_without_unit": 0.003289473684210526,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 2030,
+    "share_without_unit": 0.003289473684210526,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 2092,
+    "share_without_unit": 0.003289473684210526,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 2108,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 2117,
+    "share_without_unit": 0.0033222591362126247,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 2180,
+    "share_without_unit": 0.0032679738562091504,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 2195,
+    "share_without_unit": 0.0032626427406199023,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 2214,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 2293,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 2585,
+    "share_without_unit": 0.003305785123966942,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 2884,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 2945,
+    "share_without_unit": 0.0032626427406199023,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 3013,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 3046,
+    "share_without_unit": 0.0032948929159802307,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 3284,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 3294,
+    "share_without_unit": 0.0032626427406199023,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 3388,
+    "share_without_unit": 0.0032626427406199023,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 3445,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 3966,
+    "share_without_unit": 0.003278688524590164,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 4050,
+    "share_without_unit": 0.0032948929159802307,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 4193,
+    "share_without_unit": 0.0032626427406199023,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 4283,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 4331,
+    "share_without_unit": 0.003278688524590164,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 4408,
+    "share_without_unit": 0.0032948929159802307,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 4431,
+    "share_without_unit": 0.0032626427406199023,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 4979,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 5421,
+    "share_without_unit": 0.003278688524590164,
+    "category": "no useful effect"
+   },
+   {
+    "unit_key": 6017,
+    "share_without_unit": 0.003284072249589491,
+    "category": "no useful effect"
+   }
+  ],
+  "budget_matched_control": {
+   "alpha": 1.488,
+   "skipped_queries": 7922,
+   "target_skipped_queries": 7922,
+   "lost_points_recovered": 15,
+   "recovery_share": 0.024429967426710098,
+   "pool_scores": {
+    "ari": 0.7015400757775533,
+    "ami": 0.6841007931371618
+   }
+  }
+ },
+ "boundary_pairs_rechecked": 0
+}

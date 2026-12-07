@@ -1,0 +1,15 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["laf-repair-runs"],
+  "steps": [
+    {"name": "inspect the budget-matched control", "actions": [{"click": "#run-budget"}], "expect": [{"text": ["#evidence-title", "Budget-matched control"]}]},
+    {"name": "compare with the control", "actions": [{"click": "#cmp-control"}], "expect": [{"text": ["#cmp-head", "compared with control"]}]},
+    {"name": "open methods and limits", "actions": [{"click": "#limits summary"}], "expect": [{"visible": "#limits .prose"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 5
+}

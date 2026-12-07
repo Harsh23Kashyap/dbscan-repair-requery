@@ -1,0 +1,68 @@
+{
+  "paper": {
+    "title": "Learned Accelerator Framework for Angular-Distance-Based High-Dimensional DBSCAN",
+    "version": "arXiv 2302.03136v1 (EDBT 2023)",
+    "url": "https://arxiv.org/abs/2302.03136v1",
+    "pdf_sha256": "bdbf2d08d2df7ab4bac24ce3f6b7a493bb743fe8b109793a193a2b3ae34ec9a7"
+  },
+  "depth": "express",
+  "pages_total": 7,
+  "pages_read": 6,
+  "pages_skimmed": 1,
+  "read_from": "arXiv v1 LaTeX source (main.tex, 596 lines) for pages 1 to 6; PDF text layer for the page mapping",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 The approach (2.1 DBSCAN, LAF and enhanced DBSCAN; 2.2 Post-processing strategy; Algorithms 1, 2 and 3)",
+    "3.1 Experiment settings",
+    "3.2 Representative (eps, tau) and proper alpha selection",
+    "3.3 Efficiency and effectiveness evaluation",
+    "3.4 Speed-quality trade-off evaluation",
+    "3.5 Scalability evaluation",
+    "3.6 Missed cluster analysis",
+    "4 Conclusion and future work",
+    "Tables 1 to 6"
+  ],
+  "sections_skimmed": ["References (page 7)"],
+  "figures_total": 4,
+  "figures_inspected": [
+    {
+      "id": "Figure 4",
+      "caption": "Clustering time of all the methods on datasets of different scales (eps=0.55, tau=5)",
+      "how": "source PDF rendered to PNG (private/notes/fig4-scalability.png); axis labels cropped by the renderer, annotated MS-150k values readable",
+      "why": "timing companion of Table 5, the reproduced result"
+    }
+  ],
+  "figures_not_inspected": [
+    {"id": "Figure 1", "reason": "clustering time on NYT-150k, Glove-150k and MS-150k; timing is out of scope and these datasets are not reproduced"},
+    {"id": "Figure 2", "reason": "speed-quality trade-off on MS-150k; not reproduced"},
+    {"id": "Figure 3", "reason": "speed-quality trade-off on Glove-150k; not reproduced"}
+  ],
+  "tables_read": ["Table 1", "Table 2", "Table 3", "Table 4", "Table 5", "Table 6"],
+  "code": {
+    "repo": "https://github.com/wyfunique/LAF-DBSCAN",
+    "commit": "7dd4f0dc7efb9ce2b24a7b1479a76ac180809e5a",
+    "license": "none (no LICENSE file at this commit)",
+    "files_read": [
+      {"path": "README.md", "lines": 76},
+      {"path": "laf.pyx", "lines": 206, "ranges": "1-8, 59-80, 337-512 (imports, StandardDBSCAN binding, class DBSCAN)"},
+      {"path": "standard_dbscan_impl.h", "lines": 86},
+      {"path": "evaluation.ipynb", "lines": 149, "ranges": "all 10 cells; no saved outputs"},
+      {"path": "setup.py", "lines": 21},
+      {"path": "Makefile", "lines": 11},
+      {"path": "requirements.txt", "lines": 2}
+    ]
+  },
+  "excluded": [
+    {"path": "laf.pyx lines 9-58 and 81-336", "reason": "k-centers, DBSCAN_np, cluster_remaining bindings and class DBSCANPP serve DBSCAN++ and LAF-DBSCAN++, which are not reproduced"},
+    {"path": "DBSCAN.h, k_centers.h, cluster_remaining.h", "reason": "used only by the DBSCAN++ code path"},
+    {"path": "evaluation.ipynb DBSCAN++ and LAF-DBSCAN++ cells", "reason": "read but not part of the reproduced result; randomized per the README"}
+  ],
+  "open_questions": [
+    "Does scikit-learn's current KDTree return the same neighbor sets as the version the authors used at the eps boundary? Core tests use the 5th-nearest distance <= eps (self included) and query_radius includes points at distance <= eps, so float32 ties could flip a few core labels.",
+    "Were the Table 5 MS-50k numbers produced from exactly these two shipped files? The README says the notebook reproduces the MS-50k results, but the notebook has no saved outputs.",
+    "Was alpha (1.5 for MS-50k) chosen by grid search on the same test split it is evaluated on? Section 3.2 says grid search but does not name the split.",
+    "ARI and AMI are computed with all noise points carrying label -1 in both the exact and the LAF result, so noise counts as one cluster; with a 0.65 noise ratio this weighs heavily in both scores.",
+    "The estimator's own error (false negatives) is not reported for MS-50k; only MS-150k, NYT-150k and Glove-150k counts at (0.5, 3) are given."
+  ]
+}

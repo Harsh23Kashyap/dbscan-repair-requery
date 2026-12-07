@@ -1,0 +1,4 @@
+{"t": 1796183766.3, "event": "control_done", "alpha": 1.5, "points": 10740, "predicted_core": 2784, "confirmed_core": 1286, "skipped_queries": 7956, "true_core": 1896, "skipped_true_core": 610, "flagged_false_negatives": 29}
+{"t": 1796183766.3, "event": "extension_done", "extra_queries": 34, "initially_flagged": 29, "flagged_in_chain": 5}
+{"t": 1796183766.3, "event": "budget_matched_done", "alpha": 1.488, "skipped_queries": 7922}
+{"t": 1796183766.4, "event": "written", "files": ["results/extension/extension.json", "results/extension/labels.npy"]}

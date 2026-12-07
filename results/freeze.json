@@ -1,0 +1,16 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-02T09:21:24+0530",
+ "files": {
+  "PROTOCOL.md": "4061645401bc59b7f0c9d2dbebad77e55555aa089084e84cb6781bf92f47dba4",
+  "environment/pyproject.toml": "75b8c394b1f2ebeeacf485f014ad95eac92fb9bc6aa656b842addd102b6a4ca5",
+  "environment/uv.lock": "599dda87b30a8c56a53f5768004b3187ad12332c3f48e27ee493938baa2da1b3",
+  "scripts/common.py": "cf500bc82f6b21800c06125f05f42b44d4401e0d887a085c4bdebf2c299e52dc",
+  "scripts/dev_power_check.py": "41962794a962f8d6b7f184b7b1eb9938ebf71613615da7af2a81d2b4b462fe5b",
+  "scripts/run_baseline.py": "0b169909ab5ace1bcc6587ab69975f22494c833fe0d5932878c7e7331146e8c1",
+  "scripts/run_extension.py": "0aea3554ce6495404e1a2ca6fdc752fe050dc0c431a9606e7de8371fec3f264b",
+  "src/lafrepro.py": "88e87b1116b09a901dc9c9264e0e6ca21ac02b8c6bafcb5ca94aebeb5fe2a66c",
+  "tests/test_lafrepro.py": "c57c503b6fb0b1b598f8f918b07313e40e9b9d3efb097e3eea5af57ec14e2f8c",
+  "tests/test_runners.py": "63993536dd7715243ba2c5ab45128c577840b18977cd71d747c1a90025bf19cf"
+ }
+}

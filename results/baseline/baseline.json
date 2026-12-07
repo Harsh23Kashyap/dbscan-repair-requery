@@ -1,0 +1,104 @@
+{
+ "fidelity": {
+  "exact_dbscan": {
+   "clusters": 183,
+   "noise_ratio": 0.6550279329608939,
+   "true_core": 1896,
+   "boundary_pairs_rechecked": 0
+  },
+  "laf_dbscan_alpha_1.5_full_split": {
+   "ari": 0.7581457589176763,
+   "ami": 0.7042893060697418,
+   "alpha": 1.5,
+   "points": 10740,
+   "predicted_core": 2784,
+   "confirmed_core": 1286,
+   "skipped_queries": 7956,
+   "true_core": 1896,
+   "skipped_true_core": 610,
+   "flagged_false_negatives": 29
+  }
+ },
+ "split": {
+  "units": 7218,
+  "dev_units": 1434,
+  "pool_units": 5784,
+  "dev_points": 3463,
+  "pool_points": 7277
+ },
+ "dev_slice": {
+  "scores_by_alpha": {
+   "1.0": {
+    "ari": 0.8057101464661113,
+    "ami": 0.8167295727547565
+   },
+   "1.5": {
+    "ari": 0.6107139628511907,
+    "ami": 0.6441129188527523
+   },
+   "2.0": {
+    "ari": 0.5198184320963407,
+    "ami": 0.5543204114987281
+   }
+  },
+  "skipped_queries_by_alpha": {
+   "1.0": 4870,
+   "1.5": 7956,
+   "2.0": 8711
+  },
+  "flagged_by_alpha": {
+   "1.0": 13,
+   "1.5": 29,
+   "2.0": 28
+  },
+  "ordering_holds": true,
+  "paired_ari_alpha1.0_minus_1.5": {
+   "diff": 0.19499618361492055,
+   "jackknife_se": 0.07752740626833667
+  },
+  "paired_ari_alpha1.5_minus_2.0": {
+   "diff": 0.09089553075485002,
+   "jackknife_se": 0.07542528949404603
+  },
+  "control_ari_jackknife_se": 0.1813993990435968,
+  "mechanism_precheck": {
+   "dev_points_exact_member_control_noise": 227,
+   "of_which_within_eps_of_flagged": 5
+  }
+ },
+ "cohort_projection": {
+  "precision_floor_half_width": 0.02,
+  "se_proxy": 0.07752740626833667,
+  "ladder": [
+   {
+    "fraction": 0.25,
+    "units": 1447,
+    "points": 1732,
+    "projected_half_width": 0.15126959218395536,
+    "clears_floor": false
+   },
+   {
+    "fraction": 0.5,
+    "units": 2892,
+    "points": 3735,
+    "projected_half_width": 0.10700073411208197,
+    "clears_floor": false
+   },
+   {
+    "fraction": 0.75,
+    "units": 4339,
+    "points": 5419,
+    "projected_half_width": 0.08735566548276925,
+    "clears_floor": false
+   },
+   {
+    "fraction": 1.0,
+    "units": 5784,
+    "points": 7277,
+    "projected_half_width": 0.0756609446825919,
+    "clears_floor": false
+   }
+  ],
+  "chosen": null
+ }
+}

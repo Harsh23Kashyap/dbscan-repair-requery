@@ -1,0 +1,26 @@
+{
+ "ran": true,
+ "command": "cd <toolkit> && env -i HOME=<home> PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin LANG=en_US.UTF-8 python3 -m prt heavy -- <package>/environment/.venv/bin/python <package>/scripts/run_extension.py",
+ "started": "2026-12-02T09:24:37+0530",
+ "finished": "2026-12-02T09:26:06+0530",
+ "exit_code": 0,
+ "failure_kept": false,
+ "seconds": 1.926,
+ "outputs": [
+  "results/extension/extension.json",
+  "results/extension/labels.npy",
+  "results/extension/receipt.json.gz",
+  "results/extension/progress.jsonl"
+ ],
+ "receipts": 1,
+ "environment": "env -i passed only HOME, PATH and LANG, so no credential variables reached the run",
+ "note": "started is when the command was launched; it then waited in the shared heavy-job queue. Launch to return took 89 s, the worker itself 1.926 s (receipt), so the queue wait was at most about 87 s. <package> and <toolkit> stand for the package and toolkit directories; the receipt holds the absolute paths.",
+ "added_after_run": [
+  "command",
+  "started",
+  "finished",
+  "receipts",
+  "environment",
+  "note"
+ ]
+}

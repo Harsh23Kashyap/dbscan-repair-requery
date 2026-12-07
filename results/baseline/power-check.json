@@ -1,0 +1,45 @@
+{
+ "dev_lost_points": 227,
+ "dev_cluster_units": 41,
+ "dev_units_holding_lost_points": 28,
+ "dev_kish_effective_units": 2.926287693792947,
+ "proxy_share_within_eps_of_flagged": 0.022026431718061675,
+ "proxy_jackknife_se": 0.021487652869427026,
+ "design_effect": 4.865556853433406,
+ "precision_floor_half_width": 0.05,
+ "ladder": [
+  {
+   "fraction": 0.25,
+   "cohort_cluster_units": 36,
+   "projected_lost_points": 199.3170731707317,
+   "half_width_worst_case_p": 0.15311583281260338,
+   "half_width_if_whole_clusters_share_fate": 0.6113757987180513,
+   "clears_floor": false
+  },
+  {
+   "fraction": 0.5,
+   "cohort_cluster_units": 71,
+   "projected_lost_points": 393.0975609756098,
+   "half_width_worst_case_p": 0.10902903717664454,
+   "half_width_if_whole_clusters_share_fate": 0.4353417505093202,
+   "clears_floor": false
+  },
+  {
+   "fraction": 0.75,
+   "cohort_cluster_units": 107,
+   "projected_lost_points": 592.4146341463414,
+   "half_width_worst_case_p": 0.0888135975783354,
+   "half_width_if_whole_clusters_share_fate": 0.35462357588410626,
+   "clears_floor": false
+  },
+  {
+   "fraction": 1.0,
+   "cohort_cluster_units": 142,
+   "projected_lost_points": 786.1951219512196,
+   "half_width_worst_case_p": 0.07709517153384556,
+   "half_width_if_whole_clusters_share_fate": 0.30783310391876245,
+   "clears_floor": false
+  }
+ ],
+ "chosen": null
+}

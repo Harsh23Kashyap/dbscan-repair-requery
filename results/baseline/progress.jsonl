@@ -1,0 +1,7 @@
+{"t": 1796182938.7, "event": "inputs_checked", "points": 10740, "dim": 768, "eps_euclidean": 1.0488088481701516}
+{"t": 1796182939.4, "event": "neighbors_done", "boundary_pairs_rechecked": 0}
+{"t": 1796182939.4, "event": "exact_done", "clusters": 183, "noise_ratio": 0.6550279329608939}
+{"t": 1796182939.4, "event": "laf_done", "alpha": 1.0, "points": 10740, "predicted_core": 5870, "confirmed_core": 1680, "skipped_queries": 4870, "true_core": 1896, "skipped_true_core": 216, "flagged_false_negatives": 13}
+{"t": 1796182939.4, "event": "laf_done", "alpha": 1.5, "points": 10740, "predicted_core": 2784, "confirmed_core": 1286, "skipped_queries": 7956, "true_core": 1896, "skipped_true_core": 610, "flagged_false_negatives": 29}
+{"t": 1796182939.4, "event": "laf_done", "alpha": 2.0, "points": 10740, "predicted_core": 2029, "confirmed_core": 1107, "skipped_queries": 8711, "true_core": 1896, "skipped_true_core": 789, "flagged_false_negatives": 28}
+{"t": 1796182939.6, "event": "written", "file": "results/baseline/baseline.json"}
